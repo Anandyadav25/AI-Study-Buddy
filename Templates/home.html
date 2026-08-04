@@ -1,15 +1,27 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <title>AI Study Buddy</title>
 </head>
+
 <body>
 
-<h1>📚 AI Study Buddy</h1>
+    <h1>📚 AI Study Buddy</h1>
 
-<h3>Upload your notes and let AI summarize them.</h3>
+    <h2>Upload your Notes</h2>
 
-<button>Upload Notes</button>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+            Upload
+        </button>
+
+    </form>
 
 </body>
+
 </html>
