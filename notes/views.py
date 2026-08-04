@@ -1,10 +1,12 @@
-from django.shortcuts import render
-from .forms import NoteForm
-from .ai_service import generate_summary
 import fitz
+from django.shortcuts import render
+
+from .forms import NoteForm
+from .ai_service import generate_study_material
 
 
 def extract_text(pdf_path):
+
     text = ""
 
     doc = fitz.open(pdf_path)
@@ -19,7 +21,7 @@ def extract_text(pdf_path):
 
 def home(request):
 
-    summary = None
+    result = None
 
     if request.method == "POST":
 
@@ -33,26 +35,16 @@ def home(request):
 
             text = extract_text(pdf_path)
 
-            summary = generate_summary(text)
-
-            return render(
-                request,
-                "home.html",
-                {
-                    "form": form,
-                    "summary": summary
-                }
-            )
+            result = generate_study_material(text)
 
     else:
 
         form = NoteForm()
 
-    return render(
-        request,
-        "home.html",
-        {
-            "form": form,
-            "summary": summary
-        }
-    )
+    return render(request,"home.html",{
+
+        "form":form,
+
+        "result":result
+
+    })
